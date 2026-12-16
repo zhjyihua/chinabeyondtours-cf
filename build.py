@@ -3,7 +3,7 @@
 import os, json, html
 BASE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(BASE, "public")
-DOMAIN = "https://chinabeyondtours.com"
+DOMAIN = "https://chinabeyondtours.hu-chat.workers.dev"  # switch to https://chinabeyondtours.com after domain purchase+binding
 
 CSS = """
 :root{--ink:#1e2a26;--paper:#faf6ef;--jade:#2e6e5e;--verm:#c0452f;--gold:#c9a24b;--mut:#5c6a64;--card:#fffdf8;--line:#e7ddcb}
