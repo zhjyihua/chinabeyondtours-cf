@@ -4,6 +4,7 @@ import os, json, html
 BASE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(BASE, "public")
 DOMAIN = "https://chinabeyondtours.hu-chat.workers.dev"  # switch to https://chinabeyondtours.com after domain purchase+binding
+GSC_META = '<meta name="google-site-verification" content="ZcZhD468NQxhOg34HDVBcnHnDOWntLRaBzYRUsqSrH8" />'  # Google Search Console verification (workers.dev property, 2026-12-17)
 
 CSS = """
 :root{--ink:#1e2a26;--paper:#faf6ef;--jade:#2e6e5e;--verm:#c0452f;--gold:#c9a24b;--mut:#5c6a64;--card:#fffdf8;--line:#e7ddcb}
@@ -65,6 +66,7 @@ def page(title, desc, body, path="/", hero_img=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | China Beyond Tours</title>
 <meta name="description" content="{html.escape(desc)}">
+{GSC_META}
 <link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
