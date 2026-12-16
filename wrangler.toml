@@ -1,0 +1,19 @@
+name = "chinabeyondtours"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Static frontend served by Workers Assets; /api/* always hits the Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# D1 database for trip inquiries. Create once in the Cloudflare dashboard
+# (name: chinabeyondtours-db) and replace database_id before deploying.
+[[d1_databases]]
+binding = "DB"
+database_name = "chinabeyondtours-db"
+database_id = "5107a523-b305-4e7c-801b-e7b78440d03a"
+
+# Secrets (set in Cloudflare dashboard, never in code):
+#   ADMIN_TOKEN - operator token for /api/admin/inquiries
