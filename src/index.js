@@ -44,6 +44,7 @@ async function handleInquiry(request, env) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "a valid email is required" }, 400);
   if (data.consent !== true) return json({ ok: false, error: "consent is required" }, 400);
 
+  const referralConsent = data.referral_consent === true ? 1 : 0; 
   const ref = "CBT-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   try {
     await env.DB.prepare(
@@ -54,9 +55,10 @@ async function handleInquiry(request, env) {
         created_at TEXT DEFAULT (datetime('now')), status TEXT DEFAULT 'new'
       )`
     ).run();
+    try { await env.DB.prepare("ALTER TABLE inquiries ADD COLUMN referral_consent INTEGER DEFAULT 0").run(); } catch (_) {}
     await env.DB.prepare(
-      "INSERT INTO inquiries (ref,name,email,dream,timeframe,travelers,interests,route) VALUES (?,?,?,?,?,?,?,?)"
-    ).bind(ref, name, email, dream, timeframe, travelers, interests, route).run();
+      "INSERT INTO inquiries (ref,name,email,dream,timeframe,travelers,interests,route,referral_consent) VALUES (?,?,?,?,?,?,?,?,?)"
+    ).bind(ref, name, email, dream, timeframe, travelers, interests, route, referralConsent).run();
   } catch (e) {
     return json({ ok: false, error: "storage unavailable, please try again later" }, 503);
   }
