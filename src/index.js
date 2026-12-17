@@ -73,7 +73,7 @@ async function handleAdmin(request, env) {
   }
   try {
     const { results } = await env.DB.prepare(
-      "SELECT ref,name,email,dream,timeframe,travelers,interests,route,created_at,status FROM inquiries ORDER BY id DESC LIMIT 100"
+      "SELECT ref,name,email,dream,timeframe,travelers,interests,route,referral_consent,created_at,status FROM inquiries ORDER BY id DESC LIMIT 100"
     ).all();
     return json({ ok: true, inquiries: results });
   } catch {
