@@ -456,7 +456,8 @@ privacy_body = """
 <p>When you send a trip inquiry we store the details you provide (name, email, trip description and optional fields) so we can reply and plan your route. We do not collect payment details on this site.</p>
 <h2>How we use it</h2>
 <ul><li>To reply to your inquiry and prepare route options.</li>
-<li>With your agreement, to share the necessary details with the licensed partner agency that would operate your trip. The inquiry form asks for this agreement separately; if you do not tick that box, we do not pass your details to any partner.</li><li>We may earn a referral commission from a partner agency when it operates your trip. This never changes the price the agency quotes you.</li>
+<li>With your agreement, to share the necessary details with the licensed partner agency that would operate your trip. The inquiry form asks for this agreement separately; if you do not tick that box, we do not pass your details to any partner.</li>
+<li>We may earn a referral commission from a partner agency when it operates your trip. This never changes the price the agency quotes you.</li>
 <li>We do not sell personal data, and we do not send marketing email without your consent.</li></ul>
 <h2>Storage & retention</h2>
 <p>Inquiries are stored in our Cloudflare-hosted database. We keep them while your trip is being planned and for up to 24 months afterwards for reference, then delete them. You may ask us to delete your data at any time by replying to our email.</p>
