@@ -83,7 +83,7 @@ def page(title, desc, body, path="/", hero_img=None):
 <div><b>Destinations</b><br><a href="/destinations/beijing.html">Beijing</a><br><a href="/destinations/western-sichuan.html">Western Sichuan</a><br><a href="/destinations/wenzhou.html">Wenzhou &amp; Southern Zhejiang</a><br><a href="/destinations/">All destinations</a></div>
 <div><b>Guides</b><br><a href="/guides/visa-free-entry.html">Visa-free entry</a><br><a href="/guides/payments-and-apps.html">Payments &amp; apps</a><br><a href="/guides/trains-and-getting-around.html">Trains &amp; getting around</a><br><a href="/guides/internet-and-sim.html">Internet &amp; SIM</a></div>
 <div><b>Company</b><br><a href="/about.html">About us</a><br><a href="/plan.html">Plan my trip</a><br><a href="/privacy.html">Privacy</a></div>
-</div><div class="wrap"><p style="margin-top:24px">© 2026 China Beyond Tours. Travel rules change — always verify entry requirements with official sources before you travel.</p></div></footer>
+</div><div class="wrap"><p style="margin-top:24px">China Beyond Tours is a travel information and trip-planning site, not a travel agency. Tours are quoted, contracted and operated by licensed travel agency partners in China; we may earn a referral commission when a partner operates your trip. Sample prices are planning estimates, not quotes.</p><p>© 2026 China Beyond Tours. Travel rules change — always verify entry requirements with official sources before you travel.</p></div></footer>
 </body></html>"""
 
 def write(path, content):
@@ -405,6 +405,7 @@ plan_body = """
 <option>5-Day Wenzhou & Nanxi River Slow Travel</option><option>8-Day Yunnan: Dali, Lijiang & Shangri-La</option>
 <option>Custom route</option></select>
 <label style="font-weight:400"><input type="checkbox" name="consent" required style="width:auto"> I consent to being contacted about my trip inquiry and understand this site stores my request securely. <span class="req">*</span></label>
+<label style="font-weight:400"><input type="checkbox" name="referral_consent" style="width:auto"> I agree that China Beyond Tours may share my contact details and trip brief with a named licensed travel agency partner so they can quote and operate my trip. If I leave this unchecked, my inquiry stays with China Beyond Tours only.</label>
 <p id="inqMsg" style="margin:14px 0 0"></p>
 <button class="btn" type="submit" style="border:0;cursor:pointer;margin-top:14px">Send inquiry</button>
 <p style="color:var(--mut);font-size:13.5px;margin-top:12px">An inquiry starts a conversation. It does not confirm a booking, and no payment is taken on this site.</p>
@@ -415,6 +416,7 @@ document.getElementById('inqForm').addEventListener('submit',async e=>{
  const f=e.target,msg=document.getElementById('inqMsg');
  const data=Object.fromEntries(new FormData(f).entries());
  data.consent=!!f.consent.checked;
+ data.referral_consent=!!f.referral_consent.checked;
  msg.textContent='Sending…';
  try{
   const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -454,7 +456,7 @@ privacy_body = """
 <p>When you send a trip inquiry we store the details you provide (name, email, trip description and optional fields) so we can reply and plan your route. We do not collect payment details on this site.</p>
 <h2>How we use it</h2>
 <ul><li>To reply to your inquiry and prepare route options.</li>
-<li>With your agreement, to share the necessary details with the licensed partner agency that would operate your trip.</li>
+<li>With your agreement, to share the necessary details with the licensed partner agency that would operate your trip. The inquiry form asks for this agreement separately; if you do not tick that box, we do not pass your details to any partner.</li><li>We may earn a referral commission from a partner agency when it operates your trip. This never changes the price the agency quotes you.</li>
 <li>We do not sell personal data, and we do not send marketing email without your consent.</li></ul>
 <h2>Storage & retention</h2>
 <p>Inquiries are stored in our Cloudflare-hosted database. We keep them while your trip is being planned and for up to 24 months afterwards for reference, then delete them. You may ask us to delete your data at any time by replying to our email.</p>
