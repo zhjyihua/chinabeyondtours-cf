@@ -468,6 +468,39 @@ privacy_body = """
 </div></div></section>
 """
 write("/privacy.html", page("Privacy Notice", "How China Beyond Tours handles inquiry data.", privacy_body, "/privacy.html"))
+# ADMIN (operator only; token stays in the browser tab, never sent anywhere except this site's API)
+admin_body = """
+<section><div class="wrap"><div class="prose">
+<div class="kicker">Operator</div><h1 style="font-size:32px;margin:8px 0">Inquiry inbox</h1>
+<p>Paste your ADMIN_TOKEN to load inquiries. The token is kept only in this tab's session storage and sent only to this site's API.</p>
+<form id="tokForm" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0">
+<input id="tok" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" style="flex:1;min-width:220px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px">
+<button class="btn" type="submit" style="border:0;cursor:pointer">Load inquiries</button>
+</form>
+<p id="admMsg" style="color:var(--mut)"></p>
+<div id="admList"></div>
+</div></div></section>
+<script>
+const msg=document.getElementById('admMsg'),list=document.getElementById('admList'),inp=document.getElementById('tok');
+inp.value=sessionStorage.getItem('cbt_admin_token')||'';
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+ const t=inp.value.trim(); if(!t){msg.textContent='Enter the token first.';return}
+ sessionStorage.setItem('cbt_admin_token',t); msg.textContent='Loading…'; list.innerHTML='';
+ try{
+  const r=await fetch('/api/admin/inquiries',{headers:{'Authorization':'Bearer '+t}});
+  const j=await r.json();
+  if(!j.ok){msg.textContent='Unauthorized — check the token.';return}
+  const rows=j.inquiries||[];
+  msg.textContent=rows.length? rows.length+' inquiry(ies), newest first.' : 'No inquiries yet.';
+  list.innerHTML=rows.map(q=>'<div style="border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:var(--card)"><b>'+esc(q.ref)+'</b> · '+esc(q.created_at)+' · '+esc(q.status)+' · 转介同意: '+(q.referral_consent?'是':'否')+'<br><b>'+esc(q.name)+'</b> &lt;'+esc(q.email)+'&gt;<br>'+esc(q.dream)+'<br><span style="color:var(--mut)">'+[q.timeframe,q.travelers,q.interests,q.route].filter(Boolean).map(esc).join(' · ')+'</span></div>').join('');
+ }catch(e){msg.textContent='Network error — try again.'}
+}
+document.getElementById('tokForm').addEventListener('submit',e=>{e.preventDefault();load()});
+if(inp.value) load();
+</script>
+"""
+write("/admin.html", page("Inquiry Inbox", "Operator inquiry inbox.", admin_body, "/admin.html"))
 
 # sitemap + robots
 urls = ["/", "/destinations/", "/tours/", "/guides/", "/plan.html", "/about.html", "/privacy.html"]
