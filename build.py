@@ -4,6 +4,7 @@ import os, json, html
 BASE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(BASE, "public")
 DOMAIN = "https://chinabeyondtours.hu-chat.workers.dev"  # switch to https://chinabeyondtours.com after domain purchase+binding
+from voices import VOICES, voice_card, build_voices
 GSC_META = '<meta name="google-site-verification" content="ZcZhD468NQxhOg34HDVBcnHnDOWntLRaBzYRUsqSrH8" />'  # Google Search Console verification (workers.dev property, 2026-12-17)
 
 CSS = """
@@ -75,7 +76,7 @@ def page(title, desc, body, path="/", hero_img=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header><div class="wrap nav"><a class="logo" href="/">China <span>Beyond</span> Tours</a>
-<nav><a href="/destinations/">Destinations</a><a href="/tours/">Sample Routes</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a class="btn" href="/plan.html">Plan my trip</a></nav></div></header>
+<nav><a href="/destinations/">Destinations</a><a href="/tours/">Sample Routes</a><a href="/guides/">Guides</a><a href="/voices/">Voices</a><a href="/about.html">About</a><a class="btn" href="/plan.html">Plan my trip</a></nav></div></header>
 {body}
 <footer><div class="wrap cols">
 <div style="max-width:340px"><div class="logo" style="font-size:19px">China <span>Beyond</span> Tours</div>
@@ -311,6 +312,10 @@ home = f"""
 <section><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Before you go</div><h2>Practical guides</h2></div><a href="/guides/">All guides →</a></div>
 <div class="grid">{''.join(guide_card(g) for g in GUIDES)}</div></div></section>
+<section><div class="wrap">
+<div class="sec-head"><div><div class="kicker">China, Through Their Eyes</div><h2>Real visitors, real posts</h2></div><a href="/voices/">All voices →</a></div>
+<p style="color:var(--mut);max-width:640px;margin:-8px 0 22px">What foreign visitors actually post about China — the wonder, the friction, and the occasional $150 lesson. Praise and criticism, linked to the originals, with what it means for your trip.</p>
+<div class="grid">{''.join(voice_card(v) for v in VOICES[:3])}</div></div></section>
 <section style="background:var(--jade);color:#fff"><div class="wrap" style="text-align:center">
 <h2 style="font-size:32px;margin:0 0 10px">Have a route or pace in mind?</h2>
 <p style="max-width:560px;margin:0 auto 22px">Tell us what would make this trip yours. We reply by email with route options and honest advice — an inquiry starts a conversation, it does not confirm a booking.</p>
@@ -507,6 +512,7 @@ urls = ["/", "/destinations/", "/tours/", "/guides/", "/plan.html", "/about.html
 urls += [f"/destinations/{d[0]}.html" for d in DEST]
 urls += [f"/tours/{t[0]}.html" for t in TOURS]
 urls += [f"/guides/{g[0]}.html" for g in GUIDES]
+urls += build_voices(page, write)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f"<url><loc>{DOMAIN}{u}</loc></url>")
